@@ -27,9 +27,9 @@ begin
 
     #10; 
 
-    test += test + 1; //increment for a test passing 
+    test = test + 1; //increment for a test passing 
     if(alu_out != expected_in) begin 
-        error += error + 1; 
+        error = error + 1; 
         $display("FAIL %-22s opA=%h opB=%h Actual=%h Expected=%h", label, opA, opB, alu_out, expected_in); 
     end else 
         $display("PASS %-22s opA=%h opB=%h Result=%h", label, opA, opB, alu_out); 
