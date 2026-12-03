@@ -1,29 +1,32 @@
-#Makefile for verilog files using iverilog and gtkwave
+#Name: Sami Aljabery
+#Date: 12/2/2026
+#Description: Makefile for Verilator + Surfer for SystemVerilog RTL Design on Mac/Windows/Linux
 
-IVERILOG = iverilog
-VVP = vvp 
-GTKWAVE = gtkwave 
+VERILATOR = verilator 
+SURFER = surfer 
 
-TARGET = sim.vpp
-VCD = alu.vcd 
+SIM_BIN = obj_dir/V$(TOP) #Simulation Binary, the executable created to run the simulation 
+WAVE = wave.vcd 
 
 TOP = alu_tb
-SRCS = $(wildcard *.v)
+#SRCS = $(wildcard *.sv)
+SRCS = alu.sv alu_tb.sv
 
-.PHONY: all sim wave clean 
+.PHONY: all lint sim wave clean 
 
 all: sim 
 
-#Note: $@ and $^ are used to shorthand the target and its dependencies
+lint: $(SRCS)
+	$(VERILATOR) --lint-only -Wall --timing --top-module $(TOP) $(SRCS)
 
-$(TARGET): $(SRCS)
-	$(IVERILOG) -g2012 -s $(TOP) -o $@ $^ 
+$(SIM_BIN): $(SRCS)
+	$(VERILATOR) --binary --trace -Wall -Wno-fatal -CFLAGS "Wno-unknown-warning-option" --top-module $(TOP) $(SRCS)
 
-sim: $(TARGET)
-	$(VVP) $(TARGET)
+sim: $(SIM_BIN)	
+	./$(SIM_BIN)
 
-wave: $(VCD)
-	$(GTKWAVE) $(VCD) & 
+wave: $(WAVE)
+	$(SURFER) $(WAVE) & 
 
 clean: 
-	rm -f $(TARGET) $(VCD)
+	rm -f obj_dir $(WAVE)
