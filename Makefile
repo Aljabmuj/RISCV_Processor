@@ -20,7 +20,7 @@ lint: $(SRCS)
 	$(VERILATOR) --lint-only -Wall --timing --top-module $(TOP) $(SRCS)
 
 $(SIM_BIN): $(SRCS)
-	$(VERILATOR) --binary --trace -Wall -Wno-fatal -CFLAGS "Wno-unknown-warning-option" --top-module $(TOP) $(SRCS)
+	$(VERILATOR) --binary --trace -Wall -Wno-fatal -CFLAGS -Wno-unknown-warning-option --top-module $(TOP) $(SRCS)
 
 sim: $(SIM_BIN)	
 	./$(SIM_BIN)
