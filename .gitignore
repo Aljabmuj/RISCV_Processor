@@ -1,0 +1,10 @@
+#Ignore Verilator Build Directory 
+obj_dir/
+
+#Ignore waveform dumps for now 
+*.vcd
+*.fst
+
+#Ignore object files 
+*.o 
+*.exe
