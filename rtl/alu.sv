@@ -26,3 +26,4 @@ module alu(input logic [31:0] rs1, rs2, //Two inputs
             default: alu_res = 32'd0; //The default case in this scenario will always be zero, works with Verilator
             endcase 
 endmodule
+
