@@ -6,11 +6,10 @@ VERILATOR = verilator
 SURFER = surfer 
 
 SIM_BIN = obj_dir/V$(TOP) #Simulation Binary, the executable created to run the simulation 
-WAVE = wave.vcd 
+WAVE = $(TOP).vcd 
 
 TOP = alu_tb
-#SRCS = $(wildcard *.sv)
-SRCS = alu.sv alu_tb.sv
+SRCS = $(wildcard rtl/*.sv) tb/$(TOP).sv
 
 .PHONY: all lint sim wave clean 
 
@@ -25,8 +24,8 @@ $(SIM_BIN): $(SRCS)
 sim: $(SIM_BIN)	
 	./$(SIM_BIN)
 
-wave: $(WAVE)
+wave: sim
 	$(SURFER) $(WAVE) & 
 
 clean: 
-	rm -f obj_dir $(WAVE)
+	rm -rf obj_dir $(WAVE)
