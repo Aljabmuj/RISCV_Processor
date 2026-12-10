@@ -16,7 +16,7 @@ module alu(input logic [31:0] rs1, rs2, //Two inputs
             4'b0000: alu_res = rs1 + rs2; //ADD operation
             4'b1000: alu_res = rs1 - rs2; //SUB operation
             4'b0001: alu_res = rs1 << rs2[4:0]; //SLL operation (Shift Left Logical)
-            4'b0010: alu_res = $signed(rs1) < $signed(rs2); //STL (Set Less Than Signed)
+            4'b0010: alu_res = $signed(rs1) < $signed(rs2); //SLT (Set Less Than Signed)
             4'b0011: alu_res = rs1 < rs2; //STLU (Set Less Than Unsigned)
             4'b0100: alu_res = rs1 ^ rs2; //XOR operation 
             4'b0101: alu_res = rs1 >> rs2[4:0]; //SRL operation (Shift Right Logical)
