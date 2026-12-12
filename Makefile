@@ -8,7 +8,7 @@ SURFER = surfer
 SIM_BIN = obj_dir/V$(TOP) #Simulation Binary, the executable created to run the simulation 
 WAVE = $(TOP).vcd 
 
-TOP = alu_tb
+TOP = imm_gen_tb
 SRCS = $(wildcard rtl/*.sv) tb/$(TOP).sv
 
 .PHONY: all lint sim wave clean 

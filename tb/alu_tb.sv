@@ -17,7 +17,7 @@ task check(input [31:0] r1, r2, input [3:0] ctrl, input [31:0] alu_ex, input str
 control = ctrl; 
 rs1 = r1; 
 rs2 = r2; 
-#5; 
+#1; 
 if(alu_res !== alu_ex) begin
     $display("FAIL: %s ALU_Control=%b rs1=%h rs2=%h Result=%h Expected=%h", label, ctrl, r1, r2, alu_res, alu_ex); 
     error = error + 1; //increment the error counter 
